@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>محلل درجات الطلاب المتعثرين</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="page-header">
+            <h1>محلل درجات الطلاب المتعثرين</h1>
+            <p>أضف بيانات الطلاب واعرف نتائج درجات الرأفة</p>
+        </header>
+
+        <section class="card">
+
+            <h2>إضافة طالب جديد</h2>
+
+            <form id="studentForm">
+
+                <div class="form-group">
+                    <label for="studentName">اسم الطالب</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="اكتب اسم الطالب"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="studentId">رقم الطالب (ID)</label>
+                    <input
+                        type="number"
+                        id="studentId"
+                        placeholder="أدخل رقم الطالب"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="studentAverage">متوسط الدرجات (Average)</label>
+                    <input
+                        type="number"
+                        id="studentAverage"
+                        placeholder="أدخل متوسط الدرجات"
+                        min="0"
+                        max="100"
+                        step="any"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="add-btn">
+                    إضافة الطالب
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+
+        <section class="card">
+
+            <h2>قائمة جميع الطلاب</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب</th>
+                            <th>رقم الطالب</th>
+                            <th>متوسط الدرجات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentsTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>الطلاب المتعثرون بعد درجات الرأفة</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب</th>
+                            <th>رقم الطالب</th>
+                            <th>المتوسط الأصلي</th>
+                            <th>درجات الرأفة</th>
+                            <th>المتوسط الجديد</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="strugglingTable"></tbody>
+                </table>
+            </div>
+
+            <div class="result-box">
+                <h3>متوسط درجات الطلاب بعد الرأفة</h3>
+                <p id="finalAverage">لا توجد نتائج حتى الآن</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
